@@ -1,0 +1,51 @@
+#include <stdio.h>
+
+#define MAX 64
+
+int stack[MAX];
+int top = -1;
+
+// Push remainder onto stack
+void push(int bit) {
+    if (top < MAX - 1) {
+        stack[++top] = bit;
+    }
+}
+
+// Pop remainder from stack
+int pop() {
+    if (top >= 0) {
+        return stack[top--];
+    }
+    return -1;
+}
+
+int main() {
+    int decimal, temp;
+
+    printf("Enter a decimal number: ");
+    scanf("%d", &decimal);
+
+    // Special case for zero
+    if (decimal == 0) {
+        printf("Binary: 0\n");
+        return 0;
+    }
+
+    temp = decimal;
+
+    // Divide by 2 and push remainder to stack
+    while (temp > 0) {
+        push(temp % 2);
+        temp = temp / 2;
+    }
+
+    // Pop and print bits in reverse order (LIFO)
+    printf("Binary of %d: ", decimal);
+    while (top != -1) {
+        printf("%d", pop());
+    }
+    printf("\n");
+
+    return 0;
+}
