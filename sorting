@@ -1,0 +1,116 @@
+#include <stdio.h>
+#define MAX 50
+
+void display(float a[], int n) {
+    int i;
+    for (i = 0; i < n; i++)
+        printf("%.2f ", a[i]);
+
+    printf("\n");
+}
+
+// Bubble Sort
+void bubbleSort(float a[], int n) {
+    int i, j;
+    float t;
+
+    for (i = 0; i < n - 1; i++) {
+        for (j = 0; j < n - i - 1; j++) {
+            if (a[j] > a[j + 1]) {
+                t = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = t;
+            }
+        }
+    }
+}
+
+// Selection Sort
+void selectionSort(float a[], int n) {
+    int i, j, min;
+    float t;
+
+    for (i = 0; i < n - 1; i++) {
+        min = i;
+
+        for (j = i + 1; j < n; j++) {
+            if (a[j] < a[min]) {
+                min = j;
+            }
+        }
+
+        t = a[i];
+        a[i] = a[min];
+        a[min] = t;
+    }
+}
+
+// Insertion Sort
+void insertionSort(float a[], int n) {
+    int i, j;
+    float key;
+
+    for (i = 1; i < n; i++) {
+        key = a[i];
+        j = i - 1;
+
+        while (j >= 0 && a[j] > key) {
+            a[j + 1] = a[j];
+            j--;
+        }
+
+        a[j + 1] = key;
+    }
+}
+
+// Main Function
+int main() {
+    float prices[MAX], temp[MAX];
+    int n, i;
+
+    printf("Enter number of products: ");
+    scanf("%d", &n);
+
+    if (n <= 0 || n > MAX) {
+        printf("Invalid number of products!\n");
+        return 1;
+    }
+
+    // Accept product prices
+    for (i = 0; i < n; i++) {
+        printf("Enter price %d: ", i + 1);
+        scanf("%f", &prices[i]);
+    }
+
+    // Bubble Sort
+    for (i = 0; i < n; i++) {
+        temp[i] = prices[i];
+    }
+
+    bubbleSort(temp, n);
+
+    printf("\nBubble Sort: ");
+    display(temp, n);
+
+    // Selection Sort
+    for (i = 0; i < n; i++) {
+        temp[i] = prices[i];
+    }
+
+    selectionSort(temp, n);
+
+    printf("Selection Sort: ");
+    display(temp, n);
+
+    // Insertion Sort
+    for (i = 0; i < n; i++) {
+        temp[i] = prices[i];
+    }
+
+    insertionSort(temp, n);
+
+    printf("Insertion Sort: ");
+    display(temp, n);
+
+    return 0;
+}
