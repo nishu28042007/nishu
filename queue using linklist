@@ -1,0 +1,91 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int id;
+    struct Node *next;
+};
+struct Node *front = NULL;
+struct Node *rear = NULL;
+
+
+// Add customer (Enqueue)
+void add(int val) {
+    struct Node *newNode = (struct Node *)malloc(sizeof(struct Node));
+    newNode->id = val;
+    newNode->next = NULL;
+
+    if (rear == NULL) {
+        front = rear = newNode;
+    } else {
+        rear->next = newNode;
+        rear = newNode;
+    }
+    printf("Customer %d joined line\n", val);
+}
+
+// Delete customer (Dequeue / Served)
+void delete() {
+    if (front == NULL) {
+        printf("Line is empty!\n");
+        return;
+    }
+
+    struct Node *temp = front;
+    printf("Customer %d served\n", temp->id);
+    front = front->next;
+
+    if (front == NULL) {
+        rear = NULL;
+    }
+    free(temp);
+}
+
+// Display waiting line
+void display() {
+    if (front == NULL) {
+        printf("Line is empty!\n");
+        return;
+    }
+
+    struct Node *temp = front;
+    printf("Waiting line: ");
+    while (temp != NULL) {
+        printf("%d ", temp->id);
+        temp = temp->next;
+    }
+    printf("\n");
+}
+
+int main() {
+    int choice, val;
+
+    while (1) {
+        printf("\n1. Add Customer\n");
+        printf("2. Serve Customer\n");
+        printf("3. Display Line\n");
+        printf("4. Exit\n");
+        printf("Choose: ");
+
+        if (scanf("%d", &choice) != 1) {
+            printf("Invalid input! Exiting.\n");
+            break;
+        }
+
+        if (choice == 1) {
+            printf("Enter customer ID: ");
+            scanf("%d", &val);
+            add(val);
+        } else if (choice == 2) {
+            delete();
+        } else if (choice == 3) {
+            display();
+        } else if (choice == 4) {
+            break;
+        } else {
+            printf("Invalid choice!\n");
+        }
+    }
+
+    return 0;
+}
